@@ -1,6 +1,6 @@
 """Mod string keys used in the source versus the language files. usage: used_keys.py [--missing|--unused]"""
 import re, os, sys, glob
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DeathAccess")
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DeathAndTokens")
 src = "\n".join(open(f, encoding="utf-8-sig").read() for f in glob.glob(root + "/**/*.cs", recursive=True) if os.sep + "obj" + os.sep not in f)
 keys = set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+|captain|nothing|loading|slot|goal|landing|medal)"', src))
 def load(f):

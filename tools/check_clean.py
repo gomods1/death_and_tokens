@@ -2,7 +2,7 @@
 reports what a listener would hear wrong: leftover codes, spoiled emoticons, a space before a mark, lost letters."""
 import json, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8"); root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(root, "DeathAccess/Speech/Speech.cs"), encoding="utf-8-sig").read()
+src = open(os.path.join(root, "DeathAndTokens/Speech/Speech.cs"), encoding="utf-8-sig").read()
 for need in ('" +([,;:.])(?=\\\\s|$)"', '"<br\\\\s*/?>"', '"_x000D_"'): assert need in src, "Speech.cs no longer has " + need
 def strings(o):
     if isinstance(o, str): yield o

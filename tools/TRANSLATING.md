@@ -1,6 +1,6 @@
 # Translating the mod's texts
 
-The mod speaks to blind players through their screen reader, so every line is heard, not seen. `DeathAccess/Lang/en.txt` is the source and
+The mod speaks to blind players through their screen reader, so every line is heard, not seen. `DeathAndTokens/Lang/en.txt` is the source and
 `es.txt` shows how freely a finished translation may word things. One file per language: br (Brazilian Portuguese), ru, tr, zhs, zht, jp, es.
 
 ## Form

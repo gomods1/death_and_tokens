@@ -1,4 +1,4 @@
-# Death and Access: instructions for agents
+# Death and Tokens: instructions for agents
 
 Screen reader mod for **Death and Taxes** (Placeholder Gameworks). Goal: the whole game playable by ear and keyboard, every
 screen read and every scene described. Read `STATUS.md` first in every session, then `ROADMAP.md`.
@@ -8,6 +8,7 @@ Tier: [managed], navigation tier C (mouse only; the game's few keys are listed b
 Scaffold (Core, Nav, Speech, Help) came from `../60par`; a fix to those shared files is worth porting there.
 
 ## The earlier mod
+This mod is **Death and Tokens** (0.1.0 was still called Death and Access, like the earlier one; renamed in 0.2.0, plugin id kept).
 https://github.com/ObjectInSpace/Death-and-access (GPLv3, MelonLoader) came first and is credited in the README. This mod is written from
 scratch: never copy code from it. Design choices that differ on purpose: no scene searches or reflection lookups every frame, no simulated mouse
 pointer, one key grammar instead of a hotkey per object, pictures described.
@@ -23,7 +24,7 @@ pointer, one key grammar instead of a hotkey per object, pictures described.
   WASD scroll comics and the elevator; 1 to 6 choose a floor in the elevator.
 
 ## Build
-`dotnet build DeathAccess/DeathAccess.csproj -c Release` deploys to `BepInEx/plugins/DeathAccess`; add `-p:NoDeploy=true` to
+`dotnet build DeathAndTokens/DeathAndTokens.csproj -c Release` deploys to `BepInEx/plugins/DeathAndTokens`; add `-p:NoDeploy=true` to
 compile only. Private members of the game are readable (publicized reference).
 
 ## Facts read in the code

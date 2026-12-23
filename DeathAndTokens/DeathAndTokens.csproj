@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Death and Taxes runs Unity 2019.4.41f1 on MonoBleedingEdge (.NET 4.x profile), x64. -->
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>DeathAndTokens</AssemblyName>
+    <RootNamespace>DeathAndTokens</RootNamespace>
+    <Version>0.2.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0436;MSB3277;CS0618</NoWarn>
+
+    <DefineConstants Condition="'$(Configuration)' == 'Debug'">$(DefineConstants);DEV</DefineConstants>
+    <GamePath Condition="'$(GAME_PATH)' != ''">$(GAME_PATH)</GamePath>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Death and Taxes</GamePath>
+    <ManagedPath>$(GamePath)\Death and Taxes_Data\Managed</ManagedPath>
+    <VendorPath>$(MSBuildThisFileDirectory)..\vendor</VendorPath>
+    <PluginDir>$(GamePath)\BepInEx\plugins\DeathAndTokens</PluginDir>
+    <!-- Compile against the game's own corlib. -->
+    <FrameworkPathOverride>$(ManagedPath)</FrameworkPathOverride>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lets the mod read the game's private members directly; Mono does not enforce visibility at runtime. -->
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(ManagedPath)\mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(ManagedPath)\System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(ManagedPath)\System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(VendorPath)\bepinex\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(VendorPath)\bepinex\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="$(ManagedPath)\UnityEngine*.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(ManagedPath)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArticyRuntime"><HintPath>$(ManagedPath)\ArticyRuntime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp" Publicize="true"><HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Lang\*.txt" />
+    <None Remove="Lang\*.txt" />
+    <EmbeddedResource Include="Data\portraits.txt" LogicalName="portraits.dat" />
+  </ItemGroup>
+
+  <!-- Deploy on build. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(GamePath)\BepInEx') And '$(NoDeploy)' != 'true'">
+    <MakeDir Directories="$(PluginDir)" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginDir)" />
+    <Copy SourceFiles="$(VendorPath)\prism\prism.dll" DestinationFolder="$(PluginDir)" SkipUnchangedFiles="true" />
+    <ItemGroup><CueFile Include="$(MSBuildProjectDirectory)\cues\*.wav" /></ItemGroup>
+    <Copy SourceFiles="@(CueFile)" DestinationFolder="$(PluginDir)\cues" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

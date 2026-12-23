@@ -3,7 +3,7 @@
 usage: python tools/check_lang.py [Lang dir] [--missing LANG]   (--missing prints the missing keys of one language)"""
 import sys, os, re
 LANGS = ["en", "br", "ru", "tr", "zhs", "zht", "es", "jp"]
-d = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.join(os.path.dirname(__file__), "..", "DeathAccess", "Lang")
+d = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.join(os.path.dirname(__file__), "..", "DeathAndTokens", "Lang")
 PH = re.compile(r"\{\d+\}")
 
 def load(p):

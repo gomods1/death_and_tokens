@@ -9,9 +9,9 @@ It is built from the shared installer codebase of the accessibility mods (one `G
 
 ## Making a release
 
-1. Set the version in `DeathAccess/DeathAccess.csproj` and `DeathAccess/Plugin.cs`, and commit.
+1. Set the version in `DeathAndTokens/DeathAndTokens.csproj` and `DeathAndTokens/Plugin.cs`, and commit.
 2. `python tools/check_lang.py` must pass: a release ships the mod's texts in all eight languages of the game.
-3. `.\package.ps1` writes `dist\DeathAccess-vX.Y.Z.zip`, laid out as the game folder: BepInEx 5.4.23.5 x64, the plugin, `prism.dll` with its
+3. `.\package.ps1` writes `dist\DeathAndTokens-vX.Y.Z.zip`, laid out as the game folder: BepInEx 5.4.23.5 x64, the plugin, `prism.dll` with its
    licences, the README.
 4. `git tag vX.Y.Z`, `git push origin main vX.Y.Z`, then `gh release create` with the zip and the installer.
 

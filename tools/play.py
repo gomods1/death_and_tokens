@@ -5,7 +5,7 @@ import sys, os, re, time, random, ctypes, ctypes.wintypes as W
 sys.stdout.reconfigure(encoding="utf-8")
 def opt(n, d): return type(d)(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else d
 DAYS, LIMIT, SPEED = opt("--days", 2), opt("--seconds", 55.0), opt("--speed", 5.0); random.seed(opt("--seed", 1))
-R = r"C:/Program Files (x86)/Steam/steamapps/common/Death and Taxes/BepInEx"; D = R + "/plugins/DeathAccess"; T = os.path.dirname(os.path.abspath(__file__))
+R = r"C:/Program Files (x86)/Steam/steamapps/common/Death and Taxes/BepInEx"; D = R + "/plugins/DeathAndTokens"; T = os.path.dirname(os.path.abspath(__file__))
 if not os.path.isdir(os.path.join(T, "../../deathandaccess-saves/user_live")): sys.exit("not in test mode: run tools/saves.sh test first")
 u = ctypes.windll.user32; pid = int(open(T + "/.game_pid").read()); hw = []
 @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
@@ -18,7 +18,7 @@ def park():
     u.SetWindowPos.argtypes = [W.HWND, W.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, W.UINT]; u.SetWindowPos(hw[0], 1, -4000, 0, 0, 0, 0x0001 | 0x0010)
 park()
 VK = dict(esc=27, enter=13, up=0x26, down=0x28, left=0x25, right=0x27, tab=9, home=0x24, end=0x23, back=8)
-sp = open(D + "/DeathAccess-speech.log", encoding="utf-8", errors="replace"); trail = []
+sp = open(D + "/DeathAndTokens-speech.log", encoding="utf-8", errors="replace"); trail = []
 scr, heard, issues, said, start, days = "?", [], [], 0, time.time(), 0
 def pump():
     global scr, said

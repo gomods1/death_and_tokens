@@ -1,7 +1,7 @@
-"""Add or replace mod strings in DeathAccess/Lang/{en,es}.txt.
+"""Add or replace mod strings in DeathAndTokens/Lang/{en,es}.txt.
 usage: python tools/addstr.py key "English text" "Spanish text" [key en es ...]"""
 import sys, os
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DeathAccess", "Lang")
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DeathAndTokens", "Lang")
 args = sys.argv[1:]
 assert len(args) % 3 == 0, "triples: key en es"
 for i in range(0, len(args), 3):

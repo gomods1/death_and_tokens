@@ -2,8 +2,8 @@
 import os, unicodedata as U
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 rd = lambda p: open(os.path.join(R, p), encoding="utf-8-sig").read()
-keys = {x.split("=")[0].strip() for x in rd("DeathAccess/Lang/en.txt").split("\n") if "=" in x}; names, bad = [], set()
-for x in rd("DeathAccess/Data/portraits.txt").split("\n"):
+keys = {x.split("=")[0].strip() for x in rd("DeathAndTokens/Lang/en.txt").split("\n") if "=" in x}; names, bad = [], set()
+for x in rd("DeathAndTokens/Data/portraits.txt").split("\n"):
     if x and x[0] != "#": p = x.split(" "); names.append(U.normalize("NFC", p[0])); bad |= {w for w in p[1:] if "pt_" + w not in keys}
 from PIL import Image
 art = set()
