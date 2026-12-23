@@ -168,7 +168,7 @@ namespace DeathAccess.Speech
                 if (sb.Length > 0)
                 {
                     char last = sb[sb.Length - 1];
-                    sb.Append(".!?:;,…。！？：；，、".IndexOf(last) >= 0 ? " " : ". ");
+                    if ("。！？：；，、".IndexOf(last) < 0) sb.Append(".!?:;,…".IndexOf(last) >= 0 ? " " : Loc.FullWidth ? "。" : ". ");
                     // A new sentence starts with a capital (descriptions are written as phrases).
                     if (".!?…".IndexOf(last) >= 0 || ".!?:;,…".IndexOf(last) < 0) p = char.ToUpper(p[0], Loc.Culture) + p.Substring(1);
                 }

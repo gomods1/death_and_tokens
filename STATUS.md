@@ -12,13 +12,15 @@
   no silent key, warning or error; the last day and a new cycle's first day also at normal speed. All 22 talks of the conscience, the red
   paper, Fate's and your own profile (questions answered No), the finale's empty chair and sitting in it, credits in Spanish.
 - **Still not done**: marking your own profile or Fate's for real; a letter of day 14 heard since its stray star was fixed; the vote with a real Twitch
-  channel (never tried: it joins somebody's chat); other languages than en and es; unlocked gallery entries; resolution and screen mode.
+  channel (never tried: it joins somebody's chat); a whole playthrough in another language than Spanish; unlocked gallery entries; resolution and screen mode.
 - Described: 624 portraits, both intros, 15 endings, heads, clothes, 15 hats, shop and desk objects, snow globe, characters, rooms, drinks, title.
-- Strings: en and es complete (580 or so, tools/check_lang.py counts). br, ru, tr, zhs, zht, jp still missing: they fall back to English.
+- Strings: all 8 languages complete (tools/check_lang.py). br, ru, tr, zhs, zht and jp were translated from tools/TRANSLATING.md with the game's own
+  terms and each heard once in the game (desk, profile, marking question, elevator, shop, mirror, help: tools/languages.py). No native speaker has read them.
+- Repository: github.com/gomods1/death_and_tokens. The installer is one more entry in the shared installer codebase (`src/bin/deathandtaxes.rs`).
 
 ## Next steps
-1. The user's own play session; fix what they report (wording above all).
-2. The other 6 languages (user's rule: never release without), README, release package, NARRATION.md.
+1. Play sessions by ear; fix what players report (wording above all, and the six new languages).
+2. The states listed above as not done.
 
 ## Tools
 - `sh tools/start.sh`: dev build, deploy, restart behind the user's windows, about 7 s. It plays on the LIVE save: `sh tools/saves.sh test`

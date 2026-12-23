@@ -155,7 +155,8 @@ namespace DeathAccess.GameScreens
                         TextClean.Clean(item.GetHoverText()),
                         Loc.T(item.ItemData.Template.item_data.item_type_category == item_type_category.ItemVisualAccessory ? "goods_clothes" : "goods_desk"),
                         UiText.Picture(item.Renderer),
-                        Loc.T("goods_left", ArticyGlobalVariables.Default.inventory.money - item.GetPrice()),
+                        // What would remain only makes sense for something you can pay.
+                        SaveManager.instance.GetCurrentPlayerState().CanAfford(item.GetPrice()) ? Loc.T("goods_left", ArticyGlobalVariables.Default.inventory.money - item.GetPrice()) : Loc.T("goods_too_dear", item.GetPrice(), ArticyGlobalVariables.Default.inventory.money),
                     },
                     OnFocus = () => item.Hover(),
                     Activate = () =>

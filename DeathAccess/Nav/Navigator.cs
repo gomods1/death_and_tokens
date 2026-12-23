@@ -256,6 +256,9 @@ namespace DeathAccess.Nav
             AnnounceCurrent();
         }
 
+        /// <summary>The key that stands for a letter: without its accent, and one i for both of Turkish.</summary>
+        private static char Plain(char c) => c == '\u0131' ? 'i' : char.ToLowerInvariant(c.ToString().Normalize(System.Text.NormalizationForm.FormD)[0]);
+
         private void SearchLetter(char c)
         {
             var s = CurrentSection;
@@ -264,7 +267,7 @@ namespace DeathAccess.Nav
             {
                 int i = (_item + step) % s.Items.Count;
                 string l = SafeLabel(s.Items[i]).TrimStart();
-                if (l.Length > 0 && char.ToLowerInvariant(l[0]) == c)
+                if (l.Length > 0 && Plain(l[0]) == c)
                 {
                     _item = i;
                     _focusedId = Current?.Id;

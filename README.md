@@ -72,7 +72,7 @@ estimate for speech. Changes apply at once.
 
 ## State of this version
 This is the first release. The story was played from the first day to an ending in order, by a script that pressed real keys and knew only what the mod
-says, in Spanish; the other endings, the bar, the finale and the credits were reached with test commands. Nobody has yet played it through by ear, so expect
+says, in Spanish; every other language was heard only briefly. The other endings, the bar, the finale and the credits were reached with test commands. Nobody has yet played it through by ear, so expect
 rough edges. Not tested: votes from a real Twitch channel, unlocked gallery pictures, and editions other than Steam's.
 
 If something is silent, wrong or hard to reach, please open an [issue](https://github.com/gomods1/death_and_tokens/issues) and say which screen you were

@@ -7,4 +7,4 @@
 - [x] 4 Pictures: comics (intro, alternative, endings), menu videos, places, people, clothes, desk items (written; not all heard in place)
 - [ ] 5 Gallery, post game, credits, New Game Plus, streamer mode options
 - [ ] 6 Whole game played blindfold, every ending
-- [ ] 7 All 8 languages, README, release package
+- [x] 7 All 8 languages, README, release package

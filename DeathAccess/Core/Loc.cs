@@ -64,6 +64,9 @@ namespace DeathAccess.Core
             catch (Exception) { return System.Globalization.CultureInfo.InvariantCulture; }
         }
 
+        /// <summary>Chinese and Japanese end a sentence with their own full stop, without a space.</summary>
+        public static bool FullWidth => LangCode == "zhs" || LangCode == "zht" || LangCode == "jp";
+
         /// <summary>For capitals: Turkish pairs i with a dotted capital, whatever language Windows is in.</summary>
         public static System.Globalization.CultureInfo Culture => LangCode == "tr" ? Turkish : System.Globalization.CultureInfo.InvariantCulture;
 

@@ -105,6 +105,7 @@ namespace DeathAccess.Core
                     Log.Speech("dev", a[1] + " = " + v.GetValue(set, null));
                     break;
                 }
+                case "lang": OptionsManager.instance.SetLanguage((ESupportedLanguageCode)Enum.Parse(typeof(ESupportedLanguageCode), a[1])); break;
                 case "conscience":
                 {
                     // One of the conscience's talks at the mirror, by number, whatever its condition.
