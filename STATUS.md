@@ -16,7 +16,7 @@
 - Described: 624 portraits, both intros, 15 endings, heads, clothes, 15 hats, shop and desk objects, snow globe, characters, rooms, drinks, title.
 - Strings: all 8 languages complete (tools/check_lang.py). br, ru, tr, zhs, zht and jp were translated from tools/TRANSLATING.md with the game's own
   terms and each heard once in the game (desk, profile, marking question, elevator, shop, mirror, help: tools/languages.py). No native speaker has read them.
-- Repository: github.com/gomods1/death_and_tokens. The installer is one more entry in the shared installer codebase (`src/bin/deathandtaxes.rs`).
+- Repository: github.com/gomods1/death_and_tokens; 0.1.0 released 2026-12-23 and installed from GitHub into a test folder as a check. The installer is one more entry in the shared installer codebase (`src/bin/deathandtaxes.rs`).
 
 ## Next steps
 1. Play sessions by ear; fix what players report (wording above all, and the six new languages).
